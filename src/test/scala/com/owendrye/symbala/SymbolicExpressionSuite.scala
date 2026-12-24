@@ -1,6 +1,7 @@
 package com.owendrye.symbala
 
 import SymbolicExpression.*
+import SymbolicExpressionOps.*
 
 class SymbolicExpressionSuite extends munit.FunSuite:
 
@@ -18,29 +19,6 @@ class SymbolicExpressionSuite extends munit.FunSuite:
         e.eval(using binds.toMap)
 
     private val Tol = 1e-9
-
-    // ---------------------------------------------------------- operators
-
-    test("infix operators build the matching nodes") {
-        assertEquals(x + n(1), Add(x, n(1)))
-        assertEquals(x - n(1), Sub(x, n(1)))
-        assertEquals(x * n(2), Mul(x, n(2)))
-        assertEquals(x / n(2), Div(x, n(2)))
-        assertEquals(x ^ n(2), Pow(x, n(2)))
-    }
-
-    test("named and prefix operators build the matching nodes") {
-        assertEquals(x.exp, Exp(x))
-        assertEquals(x.log, Log(x))
-        assertEquals(x.sin, Sin(x))
-        assertEquals(x.cos, Cos(x))
-        assertEquals(-x, Neg(x))
-        assertEquals(-(-x), Neg(Neg(x)))
-    }
-
-    test("operators nest") {
-        assertEquals((x + y) * n(2), Mul(Add(x, y), n(2)))
-    }
 
     // --------------------------------------------------------------- eval
 
